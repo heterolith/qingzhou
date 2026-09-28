@@ -21,8 +21,9 @@ const char* WIFI_SSID = "iQOONeo 10";
 const char* WIFI_PASS = "147963Zxcvbnm.";
 
 /* ===== 引脚与常量 ===== */
-#define TRIG_PIN 14  // D5
-#define ECHO_PIN 12  // D6
+#define TRIG_PIN    14  // D5
+#define ECHO_PIN    12  // D6
+#define BUZZER_PIN  13  // D7 — 无源蜂鸣器
 
 #define MAX_DISTANCE 400.0
 #define TMP_THRESHOLD 15.0   // 小于此值触发"过近警告"
@@ -176,6 +177,7 @@ float measureMedian() {
    显示：无效（测不到 / 超量程）
    ========================================================== */
 void showInvalid() {
+  noTone(BUZZER_PIN);
   u8g2.clearBuffer();
   drawZhCentered(20, "无效");
   drawProgressBar(MAX_DISTANCE);
@@ -192,7 +194,12 @@ void showTmp(float d) {
   if (interval < 60) interval = 60;
   if (interval > 500) interval = 500;
 
-  // 亮屏
+  // 距离越近音调越高（0cm→2500Hz，15cm→800Hz）
+  int freq = map((int)d, 0, (int)tmpThreshold, 2500, 800);
+  if (freq < 800) freq = 800;
+  if (freq > 2500) freq = 2500;
+
+  // 亮屏 + 蜂鸣
   u8g2.clearBuffer();
   drawZhCentered(0, "过近警告");
   u8g2.setFont(u8g2_font_ncenB18_tr);
@@ -201,11 +208,13 @@ void showTmp(float d) {
   u8g2.drawStr((128 - w) / 2, 44, distStr.c_str());
   drawProgressBar(d);
   u8g2.sendBuffer();
+  tone(BUZZER_PIN, freq);
   delay(interval);
 
-  // 灭屏（闪烁）
+  // 灭屏 + 静音（闪烁）
   u8g2.clearBuffer();
   u8g2.sendBuffer();
+  noTone(BUZZER_PIN);
   delay(interval);
 }
 
@@ -213,6 +222,7 @@ void showTmp(float d) {
    显示：正常测距（≥ tmpThreshold）
    ========================================================== */
 void showNormal(float d) {
+  noTone(BUZZER_PIN);
   u8g2.clearBuffer();
   drawZhCentered(0, "距离");
 
@@ -354,7 +364,9 @@ void setup() {
 
   pinMode(TRIG_PIN, OUTPUT);
   pinMode(ECHO_PIN, INPUT);
+  pinMode(BUZZER_PIN, OUTPUT);
   digitalWrite(TRIG_PIN, LOW);
+  digitalWrite(BUZZER_PIN, LOW);
 
   Wire.begin(4, 5);  // SDA=GPIO4(D2), SCL=GPIO5(D1)
   u8g2.begin();
