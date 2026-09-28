@@ -192,11 +192,14 @@ void showInvalid() {
    距离越近，闪烁间隔越短（0cm→60ms，15cm→500ms）
    ========================================================== */
 void showTmp(float d) {
-  int interval = map((int)d, 0, (int)tmpThreshold, 60, 500);
-  if (interval < 60) interval = 60;
-  if (interval > 500) interval = 500;
+  // 越近：响的时间长（听起来音量大）、停的时间短（次数快）
+  // 越远：响的时间短（听起来音量小）、停的时间长（次数少）
+  int onMs  = map((int)d, 0, (int)tmpThreshold, 250, 30);  // 近→250ms，远→30ms
+  int offMs = map((int)d, 0, (int)tmpThreshold, 60, 400);  // 近→60ms，远→400ms
+  if (onMs  < 20)  onMs  = 20;
+  if (offMs < 40)  offMs = 40;
 
-  // 蜂鸣频率：用网页设定的 buzzerFreq（网页未设时默认 1500Hz）
+  // 蜂鸣频率：用网页设定的 buzzerFreq
   int freq = buzzerFreq;
   if (freq < 200)  freq = 200;
   if (freq > 4000) freq = 4000;
@@ -211,13 +214,13 @@ void showTmp(float d) {
   drawProgressBar(d);
   u8g2.sendBuffer();
   if (buzzerOn) tone(BUZZER_PIN, freq);
-  delay(interval);
+  delay(onMs);
 
   // 灭屏 + 静音（闪烁）
   u8g2.clearBuffer();
   u8g2.sendBuffer();
   noTone(BUZZER_PIN);
-  delay(interval);
+  delay(offMs);
 }
 
 /* ==========================================================
