@@ -59,6 +59,13 @@ const Conn = {
         this.setState(ConnState.ONLINE);
         console.log('[Conn] 已连固件:', url);
         this.startPing();
+        // 连接成功后把网页端设置同步给固件（阈值、蜂鸣器开关/频率）
+        if (typeof loadSettings === 'function') {
+          const s = loadSettings();
+          this.sendSetting('threshold', s.threshold);
+          this.sendSetting('buzzerOn', s.buzzerOn);
+          this.sendSetting('buzzerFreq', s.buzzerFreq);
+        }
       };
 
       this.ws.onmessage = (ev) => {

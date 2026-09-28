@@ -127,6 +127,15 @@
       <input type="range" id="volSlider" min="0" max="100" step="5">
     </div>
 
+    <!-- 蜂鸣频率（同步固件，蜂鸣开启才可用）-->
+    <div class="slider-block" id="freqBlock">
+      <div class="slider-header">
+        <span class="setting-title">蜂鸣频率</span>
+        <span class="slider-value" id="freqValue">1500 Hz</span>
+      </div>
+      <input type="range" id="freqSlider" min="200" max="4000" step="50">
+    </div>
+
     <!-- ===== 其他 ===== -->
     <div class="group-title">其他</div>
 
@@ -237,13 +246,21 @@ function refreshUI() {
   /* 蜂鸣器 */
   document.getElementById('buzSwitch').classList.toggle('on', s.buzzerOn);
   document.getElementById('buzSub').textContent =
-    s.buzzerOn ? `已开启 · 音量 ${s.volume}%` : '关闭 · 报警仅震动提醒';
+    s.buzzerOn ? `已开启 · 音量 ${s.volume}% · 频率 ${s.buzzerFreq}Hz` : '关闭 · 报警仅震动提醒';
   const volB = document.getElementById('volBlock');
   volB.classList.toggle('disabled', !s.buzzerOn);
   const vos = document.getElementById('volSlider');
   vos.value = s.volume;
   document.getElementById('volValue').textContent = s.volume + '%';
   paintSlider(vos, 0, 100);
+
+  /* 蜂鸣频率（同步固件）*/
+  const freqB = document.getElementById('freqBlock');
+  freqB.classList.toggle('disabled', !s.buzzerOn);
+  const fs = document.getElementById('freqSlider');
+  fs.value = s.buzzerFreq;
+  document.getElementById('freqValue').textContent = s.buzzerFreq + ' Hz';
+  paintSlider(fs, 200, 4000);
 }
 
 /* ===== 开关通用绑定：点击 → updateSetting → refreshUI ===== */
@@ -300,8 +317,19 @@ document.getElementById('vibSlider').addEventListener('input', e => {
 document.getElementById('volSlider').addEventListener('input', e => {
   updateSetting('volume', +e.target.value);
   document.getElementById('volValue').textContent = e.target.value + '%';
-  document.getElementById('buzSub').textContent = `已开启 · 音量 ${e.target.value}%`;
+  const s = loadSettings();
+  document.getElementById('buzSub').textContent = `已开启 · 音量 ${e.target.value}% · 频率 ${s.buzzerFreq}Hz`;
   paintSlider(e.target, 0, 100);
+});
+
+/* ===== 蜂鸣频率滑块（同步固件）===== */
+document.getElementById('freqSlider').addEventListener('input', e => {
+  const v = +e.target.value;
+  updateSetting('buzzerFreq', v);
+  document.getElementById('freqValue').textContent = v + ' Hz';
+  const s = loadSettings();
+  document.getElementById('buzSub').textContent = `已开启 · 音量 ${s.volume}% · 频率 ${v}Hz`;
+  paintSlider(e.target, 200, 4000);
 });
 
 /* ===== 恢复默认：弹窗确认 → resetToDefaults() → 刷新 ===== */

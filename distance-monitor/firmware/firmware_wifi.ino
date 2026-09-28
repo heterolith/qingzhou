@@ -34,8 +34,10 @@ U8G2_SSD1306_128X64_NONAME_F_HW_I2C u8g2(U8G2_R0, U8X8_PIN_NONE, 5, 4);
 /* ===== WebSocket ===== */
 WebSocketsServer webSocket(81);
 
-/* ===== 运行时参数 ===== */
+/* ===== 运行时参数（网页可改）===== */
 float tmpThreshold = TMP_THRESHOLD;
+bool  buzzerOn    = true;    // 蜂鸣器总开关
+int   buzzerFreq  = 1500;    // 蜂鸣频率 Hz（网页可设，200~4000）
 
 /* ===== 计时器 ===== */
 unsigned long lastBroadcast = 0;
@@ -194,12 +196,12 @@ void showTmp(float d) {
   if (interval < 60) interval = 60;
   if (interval > 500) interval = 500;
 
-  // 距离越近音调越高（0cm→2500Hz，15cm→800Hz）
-  int freq = map((int)d, 0, (int)tmpThreshold, 2500, 800);
-  if (freq < 800) freq = 800;
-  if (freq > 2500) freq = 2500;
+  // 蜂鸣频率：用网页设定的 buzzerFreq（网页未设时默认 1500Hz）
+  int freq = buzzerFreq;
+  if (freq < 200)  freq = 200;
+  if (freq > 4000) freq = 4000;
 
-  // 亮屏 + 蜂鸣
+  // 亮屏 + 蜂鸣（仅当 buzzerOn 开启时响）
   u8g2.clearBuffer();
   drawZhCentered(0, "过近警告");
   u8g2.setFont(u8g2_font_ncenB18_tr);
@@ -208,7 +210,7 @@ void showTmp(float d) {
   u8g2.drawStr((128 - w) / 2, 44, distStr.c_str());
   drawProgressBar(d);
   u8g2.sendBuffer();
-  tone(BUZZER_PIN, freq);
+  if (buzzerOn) tone(BUZZER_PIN, freq);
   delay(interval);
 
   // 灭屏 + 静音（闪烁）
@@ -312,6 +314,17 @@ void webSocketEvent(uint8_t num, WStype_t type, uint8_t *payload, size_t length)
         if (doc.containsKey("threshold")) {
           tmpThreshold = doc["threshold"];
           Serial.printf("阈值已更新: %.1f cm\n", tmpThreshold);
+        }
+        if (doc.containsKey("buzzerOn")) {
+          buzzerOn = doc["buzzerOn"];
+          Serial.printf("蜂鸣器开关: %s\n", buzzerOn ? "开" : "关");
+          if (!buzzerOn) noTone(BUZZER_PIN);
+        }
+        if (doc.containsKey("buzzerFreq")) {
+          buzzerFreq = doc["buzzerFreq"];
+          if (buzzerFreq < 200)  buzzerFreq = 200;
+          if (buzzerFreq > 4000) buzzerFreq = 4000;
+          Serial.printf("蜂鸣频率: %d Hz\n", buzzerFreq);
         }
       } else if (type == "ping") {
         webSocket.sendTXT(num, "{\"type\":\"pong\"}");

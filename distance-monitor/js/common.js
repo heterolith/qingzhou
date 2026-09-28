@@ -16,10 +16,11 @@
 const DEFAULTS = {
   threshold: 15,           // TMP/报警阈值 cm（对齐固件 TMP_THRESHOLD 15.0）
   volume: 80,              // 蜂鸣音量 %（Web 增值）
+  buzzerFreq: 1500,        // 蜂鸣频率 Hz（同步固件，200~4000）
   sensitivity: 2,          // 灵敏度 1低 2标准 3高（Web 增值）
   vibrate: true,           // 震动反馈（Web 增值）
   vibrateIntensity: 2,     // 震动强度 1弱 2中 3强（Web 增值）
-  buzzerOn: false,         // 蜂鸣器（Web 增值）
+  buzzerOn: false,         // 蜂鸣器（同步固件开关）
   sensorOn: true,          // 超声波测距开关（对齐固件 HC-SR04）
   irOn: false,             // 红外探测器（Web 增值，固件无）
   dualMode: false,         // 双传感器模式（Web 增值）
@@ -56,6 +57,12 @@ function updateSetting(key, value) {
   if (typeof Conn !== 'undefined' && Conn.isOnline()) {
     if (key === 'threshold') {
       Conn.sendSetting('threshold', value);
+    }
+    if (key === 'buzzerOn') {
+      Conn.sendSetting('buzzerOn', value);
+    }
+    if (key === 'buzzerFreq') {
+      Conn.sendSetting('buzzerFreq', value);
     }
     // sensorOn / irOn 等传感器开关固件暂不支持运行时切换，只本地生效
   }
