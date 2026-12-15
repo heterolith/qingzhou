@@ -43,6 +43,12 @@ const routes = [
     name: 'friends',
     component: () => import('../views/FriendsView.vue'),
     meta: { title: '友情链接 | 晴宙' }
+  },
+  {
+    path: '/social',
+    name: 'social',
+    component: () => import('../views/SocialView.vue'),
+    meta: { title: '加群 | 晴宙' }
   }
 ]
 

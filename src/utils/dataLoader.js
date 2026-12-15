@@ -126,6 +126,27 @@ async function fetchFriendsFromSupabase() {
 }
 
 /**
+ * 从 category（逗号分隔）取第一个词作为主标签
+ */
+function getPrimaryTag(category) {
+  if (!category) return ''
+  return String(category).split(/[,，]/).map(s => s.trim()).filter(Boolean)[0] || ''
+}
+
+/**
+ * 标签文字 -> 稳定色相（0-360）
+ * 同一标签永远得到同一个色相，不同标签一般不同；用 CSS 变量按亮/暗模式派生深浅
+ */
+function tagHue(text) {
+  let hash = 0
+  const str = String(text || '')
+  for (let i = 0; i < str.length; i++) {
+    hash = str.charCodeAt(i) + ((hash << 5) - hash) // hash * 31 + code
+  }
+  return Math.abs(hash) % 360
+}
+
+/**
  * 获取轮播卡片数据（从 Supabase 或本地）
  */
 async function fetchCarouselFromSupabase() {
@@ -142,15 +163,18 @@ async function fetchCarouselFromSupabase() {
       return getLocalCarouselCards()
     }
 
-    // 转换数据格式
-    return data.slice(0, 3).map((item, index) => ({
-      tag: ['实战教程', '开源项目', '技术分享'][index] || '精选',
-      tagBg: ['#f0f7ff', '#f0fdf4', '#fef3c7'][index] || '#f0f7ff',
-      tagColor: ['#0066cc', '#16a34a', '#d97706'][index] || '#0066cc',
-      title: item.title || '',
-      subtitle: item.description || '',
-      image: item.image || `${storageUrl}/carousel/slide${index + 1}.jpg`
-    }))
+    // 转换数据格式：标签取真实 category 的第一个词，色相按标签文字稳定哈希
+    return data.slice(0, 3).map((item, index) => {
+      const tag = getPrimaryTag(item.category) || '精选'
+      return {
+        id: item.id,
+        tag,
+        tagHue: tagHue(tag),
+        title: item.title || '',
+        subtitle: item.description || '',
+        image: item.image || `${storageUrl}/carousel/slide${index + 1}.jpg`
+      }
+    })
   } catch (err) {
     console.error('获取轮播数据异常:', err)
     return getLocalCarouselCards()
@@ -161,32 +185,30 @@ async function fetchCarouselFromSupabase() {
  * 获取本地默认轮播卡片
  */
 function getLocalCarouselCards() {
-  return [
+  const local = [
     {
-      tag: '实战教程',
-      tagBg: '#f0f7ff',
-      tagColor: '#0066cc',
+      id: 1,
+      tag: '建站',
       title: '如何用3天从零搭建个人博客',
       subtitle: '从域名注册到服务器部署，手把手教你打造一个高性能的个人网站，包含完整的SEO优化指南和性能优化技巧。',
       image: `${storageUrl}/carousel/slide1.jpg`
     },
     {
+      id: 2,
       tag: '开源项目',
-      tagBg: '#f0fdf4',
-      tagColor: '#16a34a',
       title: 'React 组件库实战开发',
       subtitle: '从设计系统到组件封装，完整的企业级组件库开发指南，提升前端开发效率，打造可复用的组件体系。',
       image: `${storageUrl}/carousel/slide2.jpg`
     },
     {
+      id: 3,
       tag: '技术分享',
-      tagBg: '#fef3c7',
-      tagColor: '#d97706',
       title: 'Vue3 性能优化最佳实践',
       subtitle: '深入理解 Vue3 响应式原理，掌握大型应用的性能优化技巧，让你的应用飞速运行，提升用户体验。',
       image: `${storageUrl}/carousel/slide3.jpg`
     }
   ]
+  return local.map(card => ({ ...card, tagHue: tagHue(card.tag) }))
 }
 
 /**

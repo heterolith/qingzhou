@@ -115,7 +115,7 @@ const onAvatarError = (e) => {
 <style>
 .about-page {
   min-height: 100vh;
-  padding-top: 80px;
+  padding-top: calc(var(--header-height, 70px) + 40px);
 }
 
 /* 关于页样式 */

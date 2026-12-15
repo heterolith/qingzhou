@@ -1,48 +1,57 @@
 <template>
   <!-- 遮罩层 -->
-  <div 
-    class="sidebar-overlay" 
+  <div
+    class="sidebar-overlay"
     :class="{ active: visible }"
     @click="$emit('close')"
   ></div>
-  
+
   <!-- 侧边栏 -->
   <nav class="sidebar-nav" :class="{ active: visible }">
-    <div class="sidebar-header">
-      <!-- 左上角：主题切换按钮 -->
+    <!-- 顶部：左主题、右关闭，均为圆形按钮 -->
+    <div class="sidebar-top">
       <div class="sidebar-theme-toggle">
         <IconTheme :preference="themePreference" @toggle="handleThemeToggle" />
       </div>
-      
-      <!-- 右上角：关闭按钮 -->
-      <button class="sidebar-close" @click="$emit('close')">
+      <button class="sidebar-close" aria-label="关闭菜单" @click="$emit('close')">
         <span class="close-line close-line-1"></span>
         <span class="close-line close-line-2"></span>
       </button>
-      
-      <img :src="siteInfo.avatar" :alt="siteInfo.name + '的头像'" class="sidebar-avatar" @error="onAvatarError">
+    </div>
+
+    <!-- 头像 + 站点名 -->
+    <div class="sidebar-profile">
+      <a href="/" class="sidebar-avatar-link" aria-label="回到首页" @click.prevent="handleAvatarClick">
+        <img :src="siteInfo.avatar" :alt="siteInfo.name + '的头像'" class="sidebar-avatar" @error="onAvatarError">
+      </a>
       <h3 class="sidebar-name">{{ siteInfo.name }}</h3>
     </div>
+
+    <!-- 菜单：胶囊按钮，左侧指示条，均分满高 -->
     <div class="sidebar-content">
       <ul class="sidebar-list">
         <li class="sidebar-item" v-for="item in navItems" :key="item.name">
-          <a 
-            href="javascript:void(0)" 
-            class="sidebar-link" 
-            :class="{ active: isActiveLink(item) }" 
+          <a
+            href="javascript:void(0)"
+            class="sidebar-link"
+            :class="{ active: isActiveLink(item) }"
             @click="handleNavClick(item)"
           >
-            <IconHome v-if="item.icon === 'home'" />
-            <IconArticle v-else-if="item.icon === 'article'" />
-            <IconResource v-else-if="item.icon === 'resource'" />
-            <IconAbout v-else-if="item.icon === 'about'" />
-            <IconContact v-else-if="item.icon === 'contact'" />
-            <IconLink v-else-if="item.icon === 'link'" />
-            <span>{{ item.name }}</span>
+            <span class="indicator"></span>
+            <span class="icon-badge">
+              <IconHome v-if="item.icon === 'home'" />
+              <IconArticle v-else-if="item.icon === 'article'" />
+              <IconResource v-else-if="item.icon === 'resource'" />
+              <IconAbout v-else-if="item.icon === 'about'" />
+              <IconContact v-else-if="item.icon === 'contact'" />
+              <IconLink v-else-if="item.icon === 'link'" />
+            </span>
+            <span class="label">{{ item.name }}</span>
           </a>
         </li>
       </ul>
     </div>
+
     <div class="sidebar-footer">
       <p>&copy; {{ new Date().getFullYear() }} {{ siteInfo.name }}</p>
     </div>
@@ -65,8 +74,8 @@ import { storageUrl } from '../../lib/supabase.js'
 const route = useRoute()
 const router = useRouter()
 
-// 主题状态
-const themePreference = ref('auto')
+// 主题状态（传给 IconTheme 的光/暗图标）
+const themePreference = ref('light')
 
 // 网站信息数据
 const siteInfo = {
@@ -74,13 +83,13 @@ const siteInfo = {
   avatar: `${storageUrl}/avatar/avatar.jpg`
 }
 
-// 导航菜单数据
+// 导航菜单数据（沿用项目原顺序）
 const navItems = [
   { name: '首页', path: '/', icon: 'home' },
   { name: '文章', path: '/works', icon: 'article' },
   { name: '资源', path: '/resources', icon: 'resource' },
   { name: '关于', path: '/about', icon: 'about' },
-  { name: '联系', path: '/', hash: 'contact', icon: 'contact' },
+  { name: '联系', path: '/social', icon: 'contact' },
   { name: '友链', path: '/friends', icon: 'link' }
 ]
 
@@ -95,7 +104,7 @@ const isActiveLink = (item) => {
 // 处理导航点击
 const handleNavClick = (item) => {
   emit('close')
-  
+
   if (item.hash) {
     if (route.path !== item.path) {
       router.push(item.path)
@@ -117,6 +126,16 @@ const handleNavClick = (item) => {
   }
 }
 
+// 点击头像：回首页并关闭侧边栏
+const handleAvatarClick = () => {
+  emit('close')
+  if (route.path !== '/') {
+    router.push('/')
+  } else {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+}
+
 // 滚动到指定区域
 const scrollToSection = (sectionId) => {
   const element = document.getElementById(sectionId)
@@ -135,10 +154,10 @@ const onAvatarError = (e) => {
   e.target.style.backgroundColor = '#cccccc'
 }
 
-// 主题切换
+// 主题切换：toggleTheme 返回当前主题字符串
 const handleThemeToggle = () => {
-  const state = toggleTheme()
-  themePreference.value = state.preference
+  const newTheme = toggleTheme()
+  themePreference.value = newTheme
 }
 
 defineProps({
@@ -152,7 +171,7 @@ const emit = defineEmits(['close'])
 
 onMounted(() => {
   const state = getThemeState()
-  themePreference.value = state.preference
+  themePreference.value = state.theme
 })
 </script>
 
@@ -163,11 +182,11 @@ onMounted(() => {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.45);
   z-index: 9998;
   opacity: 0;
   visibility: hidden;
-  transition: all 0.3s ease;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
 }
 
 .sidebar-overlay.active {
@@ -178,84 +197,98 @@ onMounted(() => {
 .sidebar-nav {
   position: fixed;
   top: 0;
-  right: -320px;
-  width: 300px;
+  right: 0;
+  width: 320px;
+  max-width: 86vw;
   height: 100vh;
+  height: 100dvh;
   background-color: var(--bg-primary);
   z-index: 9999;
-  transition: right 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  transform: translateX(100%);
+  transition: transform 0.32s cubic-bezier(0.165, 0.84, 0.44, 1), background-color 0.3s ease;
   box-shadow: -8px 0 30px rgba(0, 0, 0, 0.12);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
 
 .sidebar-nav.active {
-  right: 0;
+  transform: translateX(0);
 }
 
-.sidebar-header {
-  padding: 50px 20px 20px;
-  background: var(--bg-primary);
-  color: var(--primary);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
+/* 顶部圆钮区 */
+.sidebar-top {
   position: relative;
-  flex-shrink: 0;
+  flex: 0 0 auto;
+  height: 64px;
+  padding: 14px 18px 0;
 }
 
 .sidebar-theme-toggle {
   position: absolute;
-  top: 18px;
+  top: 14px;
   left: 18px;
   z-index: 10;
+  border-radius: 50%;
 }
 
 .sidebar-close {
   position: absolute;
-  top: 18px;
+  top: 14px;
   right: 18px;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
+  z-index: 10;
   width: 36px;
   height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg-secondary);
+  cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 10;
+  transition: background 0.2s ease;
+}
+
+.sidebar-close:hover {
+  background: var(--border-color);
 }
 
 .close-line {
   position: absolute;
-  width: 20px;
+  width: 18px;
   height: 2px;
-  background: var(--primary);
-  transition: all 0.3s ease;
+  background: var(--text-primary);
+  transition: background 0.2s ease;
 }
 
-.close-line-1 {
-  transform: rotate(45deg);
+.close-line-1 { transform: rotate(45deg); }
+.close-line-2 { transform: rotate(-45deg); }
+.sidebar-close:hover .close-line { background: var(--accent); }
+
+/* 头像 + 站点名 */
+.sidebar-profile {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 20px 8px;
 }
 
-.close-line-2 {
-  transform: rotate(-45deg);
-}
-
-.sidebar-close:hover .close-line {
-  background: #5e81f4;
+.sidebar-avatar-link {
+  display: flex;
+  border-radius: 50%;
 }
 
 .sidebar-avatar {
-  width: 115px;
-  height: 115px;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
-  border: 5px solid #5e81f4;
-  box-shadow: 0 0 20px rgba(94, 129, 244, 0.35);
-  transition: transform 0.3s ease;
+  border: 4px solid var(--accent);
+  box-shadow: 0 0 22px rgba(94, 129, 244, 0.35);
   object-fit: cover;
+  transition: transform 0.3s ease;
 }
 
 .sidebar-avatar:hover {
@@ -265,127 +298,128 @@ onMounted(() => {
 .sidebar-name {
   margin: 0;
   font-size: 1.1rem;
-  color: var(--primary);
   font-weight: 600;
+  color: var(--primary);
 }
 
+/* 菜单区：均分满高 */
 .sidebar-content {
   flex: 1;
-  position: relative;
-  padding: 0;
+  min-height: 0;
+  padding: 12px 18px 6px;
+  overflow-y: auto;
 }
 
 .sidebar-list {
   list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  width: 100%;
-  position: absolute;
-  top: 35%;
-  left: 0;
-  transform: translateY(-50%);
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: 100%;
 }
 
 .sidebar-item {
   position: relative;
-  margin: 0;
-  padding: 0 35px;
+  flex: 1 1 0;
+  min-height: 44px;
   display: flex;
-  justify-content: center;
 }
 
-.sidebar-item::after {
+.sidebar-item:not(:last-child)::after {
   content: '';
   position: absolute;
-  bottom: 0;
-  left: 25px;
-  right: 25px;
+  bottom: -5px;
+  left: 15%;
+  right: 15%;
   height: 1px;
   background: var(--border-color);
-  opacity: 0.5;
-}
-
-.sidebar-item:last-child::after {
-  display: none;
+  opacity: 0.6;
 }
 
 .sidebar-link {
+  position: relative;
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
-  gap: 15px;
-  padding: 16px 25px;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 18px;
+  border-radius: 999px;
   text-decoration: none;
   color: var(--text-primary);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 500;
-  border-radius: 0;
-  transition: all 0.3s ease;
-  position: relative;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-.sidebar-link::before {
-  content: '';
+/* 左侧指示条：从上到下展开 */
+.indicator {
   position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  left: 2px;
+  top: 8%;
+  bottom: 8%;
   width: 4px;
-  height: 0;
-  background: #5e81f4;
-  transition: height 0.3s ease;
-  border-radius: 0 2px 2px 0;
+  border-radius: 4px;
+  background: var(--accent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.3s ease;
 }
 
-.sidebar-link:hover::before {
-  height: 60%;
-}
-
-.sidebar-link:hover {
-  background-color: rgba(94, 129, 244, 0.08);
-  color: #5e81f4;
-  transform: translateX(5px);
+.sidebar-link:hover,
+.sidebar-link.active {
+  background-color: var(--bg-secondary);
+  color: var(--accent);
 }
 
 .sidebar-link.active {
-  color: #5e81f4;
-  background-color: rgba(94, 129, 244, 0.12);
   font-weight: 600;
 }
 
-.sidebar-link.active::before {
-  height: 70%;
+.sidebar-link:hover .indicator,
+.sidebar-link.active .indicator {
+  transform: scaleY(1);
 }
 
-.sidebar-link i,
-.sidebar-link svg {
-  font-size: 1.15rem;
-  color: #5e81f4;
+/* 图标：去掉圆形底 */
+.icon-badge {
+  flex: 0 0 20px;
   width: 20px;
   height: 20px;
-  flex-shrink: 0;
-  text-align: center;
-  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: color 0.25s ease;
 }
 
-.sidebar-link:hover i,
-.sidebar-link:hover svg {
-  transform: scale(1.1);
+.sidebar-link:hover .icon-badge,
+.sidebar-link.active .icon-badge {
+  color: var(--accent);
+}
+
+.icon-badge :deep(svg) {
+  width: 16px;
+  height: 16px;
+}
+
+.label {
+  line-height: 1;
 }
 
 .sidebar-footer {
-  padding: 15px 25px;
+  flex: 0 0 auto;
+  padding: 12px 20px 20px;
   border-top: 1px solid var(--border-color);
-  display: flex;
-  justify-content: center;
-  flex-shrink: 0;
+  text-align: center;
 }
 
 .sidebar-footer p {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
 }
 </style>

@@ -8,15 +8,14 @@
       <button class="modal-close-btn" @click="$emit('close')">×</button>
       <h2 class="modal-title">网站重要公告</h2>
       <div class="notice-scroll">
+        <p class="notice-lead">【更新公告】2026.12.14 自 5 月重新部署以来的第一次优化，主要改动按重要程度排列：</p>
         <ul class="notice-ul">
-          <li>本站所有内容均为AI辅助创作<span class="important">站主仅提供想法</span>。</li>
-          <li>相关内容仅用于填补网页信息，不代表站主任何观点与立场。</li>
-          <li>若您对内容存在疑问或发现不适宜信息，可通过<a href="#contact" class="contact-link" @click="$emit('close')">站内预留联系方式</a>反馈，我们将及时处理。</li>
-          <li><span class="important">本站已于2026年5月17日完成全站全新升级</span>目前仅有少量细节内容待调整完善</li>
-          <li>整合各类实用信息资源，覆盖更广泛的内容领域。</li>
-          <li>为用户打造更全面、便捷的信息获取平台。升级完成后，诚挚欢迎各位朋友前来探索访问！</li>
-          <li><span class="important">【联系方式说明】目前仅邮箱可联系（ineffabl@outlook.com），其他联系方式暂无法提供</span>。</li>
+          <li><span class="important">手机端侧边栏导航重构</span> —— 手机上翻页、跳转更顺手，受益的是每一个移动访客；</li>
+          <li><span class="important">修复首页作品卡片点击无响应</span> —— 之前点了没反应，现在能正常打开作品了；</li>
+          <li>友链新增一键复制本站信息 —— 加友链不用再手敲站名和地址，方便同行互换；</li>
+          <li>公告改为导航栏胶囊入口 —— 取代原来的置顶横条，不再遮挡内容。</li>
         </ul>
+        <p class="notice-lead">此外还修复了此前遗留的其他一些问题，后续继续完善，欢迎反馈！</p>
       </div>
     </div>
   </div>
@@ -89,6 +88,16 @@ defineEmits(['close'])
   margin: 0;
 }
 
+.notice-lead {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #555;
+  margin: 0 0 10px;
+}
+.notice-lead:last-child {
+  margin-top: 10px;
+  margin-bottom: 0;
+}
 .notice-ul li {
   font-size: 15px;
   line-height: 1.7;
@@ -104,22 +113,6 @@ defineEmits(['close'])
   padding: 2px 8px;
   border-radius: 4px;
   display: inline-block;
-}
-
-.contact-link {
-  color: var(--link-color);
-  font-weight: 500;
-  text-decoration: none;
-  border-bottom: 1px dotted var(--link-color);
-  padding: 0 2px;
-  transition: all 0.3s ease;
-}
-
-.contact-link:hover {
-  color: #fff;
-  background-color: var(--link-color);
-  border-bottom: 1px solid var(--link-color);
-  border-radius: 2px;
 }
 
 .modal-close-btn {

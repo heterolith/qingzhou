@@ -352,6 +352,7 @@ html {
 /* 页面容器透明，让全局几何背景可见 */
 .article-container {
   background: transparent;
+  padding-top: calc(var(--header-height, 70px) + 24px);
 }
 
 /* 卡片容器 */

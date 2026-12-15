@@ -10,13 +10,11 @@
     <!-- 几何背景容器 -->
     <div class="decor-container" ref="decorContainer"></div>
     
-    <!-- 顶部公告栏 -->
-    <AnnouncementBar @open-modal="showAnnouncement = true" />
-    
-    <!-- 头部导航 -->
+    <!-- 头部导航（胶囊公告已并入其中） -->
     <TheHeader 
       :is-sidebar-open="showSidebar" 
-      @toggle-sidebar="showSidebar = !showSidebar" 
+      @toggle-sidebar="showSidebar = !showSidebar"
+      @open-notice="showAnnouncement = true"
     />
     
     <!-- 侧边栏 -->
@@ -46,7 +44,6 @@
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
-import AnnouncementBar from './components/common/AnnouncementBar.vue'
 import TheHeader from './components/layout/TheHeader.vue'
 import Sidebar from './components/layout/Sidebar.vue'
 import Footer from './components/layout/Footer.vue'

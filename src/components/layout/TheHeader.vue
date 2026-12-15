@@ -3,6 +3,9 @@
     <router-link to="/" class="logo">
       晴宙<span class="logo-dot"></span>
     </router-link>
+
+    <!-- 导航栏居中胶囊公告：绝对定位，不占据 flex 空间 -->
+    <AnnouncementBar class="header-notice" @open-modal="$emit('open-notice')" />
     
     <!-- 桌面端导航：切换按钮在导航选项左侧 -->
     <nav class="nav-links">
@@ -48,6 +51,7 @@ import IconResource from '../icons/IconResource.vue'
 import IconAbout from '../icons/IconAbout.vue'
 import IconContact from '../icons/IconContact.vue'
 import IconLink from '../icons/IconLink.vue'
+import AnnouncementBar from '../common/AnnouncementBar.vue'
 import { getThemeState, toggleTheme } from '../../utils/theme.js'
 
 const route = useRoute()
@@ -62,7 +66,7 @@ const navLinks = [
   { name: '文章', path: '/works', icon: 'article' },
   { name: '资源', path: '/resources', icon: 'resource' },
   { name: '关于', path: '/about', icon: 'about' },
-  { name: '联系', path: '/', hash: 'contact', icon: 'contact' },
+  { name: '联系', path: '/social', icon: 'contact' },
   { name: '友链', path: '/friends', icon: 'link' }
 ]
 
@@ -137,7 +141,7 @@ onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll)
 })
 
-defineEmits(['toggle-sidebar'])
+defineEmits(['toggle-sidebar', 'open-notice'])
 </script>
 
 <style scoped>
@@ -154,6 +158,7 @@ defineEmits(['toggle-sidebar'])
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1.5rem;
   padding: 0 5%;
   z-index: 999;
   transition: all var(--transition-normal);
@@ -173,6 +178,20 @@ defineEmits(['toggle-sidebar'])
   display: flex;
   align-items: center;
   flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+/* 胶囊公告：作为 flex 子项在 Logo 与导航间居中，收窄时自身收缩而非遮挡按钮 */
+.header-notice {
+  position: relative;
+  margin-left: auto;
+  margin-right: auto;
+  flex: 0 1 240px;
+  min-width: 0;
+  width: auto;
+  max-width: 240px;
+  z-index: 0;
 }
 
 .logo-dot {
@@ -190,6 +209,8 @@ defineEmits(['toggle-sidebar'])
   display: flex;
   align-items: center;
   gap: 1.5rem;
+  position: relative;
+  z-index: 1;
 }
 
 .nav-item {
@@ -234,6 +255,8 @@ defineEmits(['toggle-sidebar'])
   flex-direction: row;
   align-items: center;
   gap: 8px;
+  position: relative;
+  z-index: 1;
 }
 
 .mobile-toggle {
@@ -251,6 +274,13 @@ defineEmits(['toggle-sidebar'])
   .mobile-actions {
     display: flex;
     flex-direction: row;
+  }
+}
+
+@media (max-width: 520px) {
+  .header-notice {
+    flex-basis: min(192px, 51vw);
+    max-width: none;
   }
 }
 </style>

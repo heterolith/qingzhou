@@ -10,7 +10,7 @@
           </div>
           <div class="hero-buttons">
             <a href="javascript:void(0)" class="btn btn-primary" @click="scrollTo('carousel')">查看作品</a>
-            <a href="javascript:void(0)" class="btn btn-secondary" @click="scrollTo('contact')">联系我</a>
+            <router-link to="/social" class="btn btn-secondary">联系我</router-link>
           </div>
         </div>
         <div class="hero-avatar">
@@ -44,7 +44,7 @@
                   <div class="card-left">
                     <span 
                       class="tag" 
-                      :style="{ background: card.tagBg, color: card.tagColor }"
+                      :style="{ '--tag-hue': card.tagHue ?? 220 }"
                     >
                       {{ card.tag }}
                     </span>
@@ -80,44 +80,11 @@
         </div>
       </div>
     </section>
-    <!-- 联系板块 -->
-    <section class="contact" id="contact">
-      <div class="container">
-        <div class="section-title">
-          <h2>联系</h2>
-        </div>
-        <div class="contact-content">
-          <div class="contact-info">
-            <div class="contact-card qq-card">
-              <a href="#" class="contact-link-item" @click.prevent>
-                <IconQQ />
-                <span>QQ</span>
-              </a>
-            </div>
-            <div class="contact-card email-card">
-              <a href="mailto:ineffabl@outlook.com" class="contact-link-item">
-                <IconEmail />
-                <span>邮箱</span>
-              </a>
-            </div>
-            <div class="contact-card wechat-card">
-              <a href="#" class="contact-link-item" @click.prevent>
-                <IconWechat />
-                <span>微信</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </div>
 </template>
 <script setup>
 import { ref, onMounted, onUnmounted, nextTick, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
-import IconQQ from '../components/icons/IconQQ.vue'
-import IconEmail from '../components/icons/IconEmail.vue'
-import IconWechat from '../components/icons/IconWechat.vue'
 import { getTodayQuote } from '../lib/quotes.js'
 import { storageUrl } from '../lib/supabase.js'
 import { useCarouselData, registerCallbacks } from '../utils/dataLoader.js'
@@ -620,6 +587,13 @@ section {
   font-weight: 600;
   letter-spacing: 0.5px;
   align-self: flex-start;
+  /* 色相来自标签文字哈希；亮色浅底深字，暗色深底亮字 */
+  background: hsl(var(--tag-hue, 220), 80%, 94%);
+  color: hsl(var(--tag-hue, 220), 70%, 38%);
+}
+:global(html.dark) .tag {
+  background: hsl(var(--tag-hue, 220), 45%, 22%);
+  color: hsl(var(--tag-hue, 220), 75%, 74%);
 }
 
 .card-title {
@@ -717,81 +691,6 @@ section {
 .nav-button:hover svg {
   fill: var(--accent);
 }
-/* 联系板块 */
-.contact-content {
-  width: 100%;
-  justify-content: center;
-}
-.contact-info {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-  max-width: 800px;
-  width: 100%;
-  margin: 0 auto;
-  justify-content: center;
-}
-.contact-card {
-  border: 1px solid var(--border-color);
-  border-radius: 16px;
-  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-  opacity: 0;
-  transform: translateY(20px);
-  animation: fadeInUp 1s forwards 0.3s;
-  width: 100%;
-  aspect-ratio: 1/1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: var(--bg-card);
-  min-height: 110px;
-  max-width: 180px;
-  margin: 0 auto;
-}
-.contact-card:nth-child(1) {
-  animation-delay: 0.3s;
-}
-.contact-card:nth-child(2) {
-  animation-delay: 0.5s;
-}
-.contact-card:nth-child(3) {
-  animation-delay: 0.7s;
-}
-.qq-card:hover {
-  border-color: #FF6B6B;
-  box-shadow: 0 5px 15px rgba(255, 107, 107, 0.1);
-  transform: translateY(-5px);
-}
-.email-card:hover {
-  border-color: #4ECDC4;
-  box-shadow: 0 5px 15px rgba(78, 205, 196, 0.1);
-  transform: translateY(-5px);
-}
-.wechat-card:hover {
-  border-color: #52C41A;
-  box-shadow: 0 5px 15px rgba(82, 196, 26, 0.1);
-  transform: translateY(-5px);
-}
-.contact-link-item {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  text-decoration: none;
-  color: var(--primary);
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-}
-.contact-link-item i {
-  font-size: 2rem;
-  color: var(--accent);
-}
-.contact-link-item span {
-  font-size: 1rem;
-  font-weight: 500;
-}
 /* 动画 */
 @keyframes fadeInUp {
   to {
@@ -812,14 +711,6 @@ section {
   }
   .hero-buttons {
     justify-content: center;
-  }
-  .contact-info {
-    gap: 15px;
-  }
-  .contact-card {
-    min-height: 100px;
-    padding: 18px;
-    max-width: 140px;
   }
 }
 /* 手机 */
@@ -907,11 +798,6 @@ section {
   .daily-quote-content {
     padding: 30px 20px;
   }
-  .contact-card {
-    max-width: 120px;
-    min-height: 100px;
-    aspect-ratio: auto;
-  }
 }
 /* 小屏手机 */
 @media (max-width: 480px) {
@@ -978,14 +864,6 @@ section {
     max-width: 200px;
     margin-top: 24px;
   }
-  .contact-card {
-    min-height: 90px;
-    padding: 12px;
-    max-width: 100px;
-  }
-  .contact-link-item span {
-    font-size: 0.85rem;
-  }
 }
 /* 超小屏 */
 @media (max-width: 360px) {
@@ -1029,14 +907,6 @@ section {
   }
   .section-title h2 {
     font-size: 1.5rem;
-  }
-  .contact-card {
-    min-height: 80px;
-    padding: 10px;
-    max-width: 90px;
-  }
-  .contact-link-item span {
-    font-size: 0.8rem;
   }
 }
 /* 大屏 */

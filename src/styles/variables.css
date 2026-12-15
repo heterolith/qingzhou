@@ -32,6 +32,9 @@
   --qq-border: #FF6B6B;
   --email-border: #4ECDC4;
   --wechat-border: #52C41A;
+  --accent-rgb: 94, 129, 244;
+  --qq-rgb: 255, 107, 107;
+  --email-rgb: 78, 205, 196;
   
   /* 阴影 */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
@@ -52,7 +55,7 @@
   
   /* 布局尺寸 */
   --header-height: 70px;
-  --notice-height: 40px;
+  --notice-height: 0px;
   --sidebar-width: 300px;
   --max-width: 1200px;
   
@@ -97,6 +100,9 @@
   --qq-border: #FF6B6B;
   --email-border: #4ECDC4;
   --wechat-border: #52C41A;
+  --accent-rgb: 122, 162, 247;
+  --qq-rgb: 255, 107, 107;
+  --email-rgb: 78, 205, 196;
   
   /* 阴影 */
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
