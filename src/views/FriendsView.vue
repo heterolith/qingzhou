@@ -465,7 +465,7 @@ onUnmounted(() => {
   transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
 .copy-btn:hover{ background: var(--hover); color: var(--title-color); }
-.copy-btn:active{ transform: scale(.97); }
+.copy-btn:active{ transform: scale(1.05); }
 .copy-btn svg{ width: 12px; height: 12px; opacity: .7; }
 .copy-btn[data-copied="true"]{
   color: var(--success-color);
@@ -491,7 +491,7 @@ onUnmounted(() => {
   transition: opacity .15s ease, transform .15s ease, background .15s ease;
 }
 .copy-all:hover{ opacity: .88; }
-.copy-all:active{ transform: scale(.99); }
+.copy-all:active{ transform: scale(1.05); }
 .copy-all[data-copied="true"]{ background: var(--success-color); }
 .copy-all svg{ width: 15px; height: 15px; }
 
@@ -518,14 +518,14 @@ onUnmounted(() => {
   text-decoration: none;
   transition: transform .2s ease, box-shadow .2s ease;
 }
-.friend-item:hover{ transform: translateY(-2px); box-shadow: var(--shadow-sm, 0 2px 8px rgba(0,0,0,.08)); }
+.friend-item:hover{ transform: scale(1.02); box-shadow: var(--shadow-sm, 0 2px 8px rgba(0,0,0,.08)); }
 .friend-avatar{
   width: 52px;
   height: 52px;
   border-radius: 50%;
   flex-shrink: 0;
   background: #e8edf2;
-  border: 2px solid #b8d4f0;
+  border: 2px solid #7f96d0;
   margin-left: 2px;
 }
 .friend-info{ flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 5px; overflow: hidden; }

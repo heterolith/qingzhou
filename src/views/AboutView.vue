@@ -174,12 +174,12 @@ const onAvatarError = (e) => {
 }
 
 .avatar-section img {
-  width: 150px;
-  height: 150px;
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
   object-fit: cover;
-  border: 5px solid var(--accent);
-  box-shadow: 0 5px 20px rgba(94, 129, 244, 0.3);
+  border: 5px solid #7f96d0;
+  box-shadow: 0 5px 20px rgba(127, 150, 208, 0.22);
   margin-bottom: 20px;
   display: inline-block;
   vertical-align: middle;
@@ -373,6 +373,14 @@ const onAvatarError = (e) => {
   }
 }
 
+/* 头像尺寸与首页保持一致（首页含 hero 0.8 与 avatar 0.9 缩放） */
+@media (min-width: 481px) and (max-width: 768px) {
+  .avatar-section img {
+    width: 126px;
+    height: 126px;
+  }
+}
+
 /* 媒体查询 - 超小屏幕 (360px及以下) */
 @media (max-width: 360px) {
   .about-header h1 {
@@ -389,8 +397,8 @@ const onAvatarError = (e) => {
   }
 
   .avatar-section img {
-    width: 120px;
-    height: 120px;
+    width: 79px;
+    height: 79px;
   }
 
   .avatar-section h2 {
@@ -406,6 +414,11 @@ const onAvatarError = (e) => {
 @media (min-width: 361px) and (max-width: 480px) {
   .about-header h1 {
     font-size: clamp(2.2rem, 9vw, 2.8rem);
+  }
+
+  .avatar-section img {
+    width: 101px;
+    height: 101px;
   }
 
   .about-content {

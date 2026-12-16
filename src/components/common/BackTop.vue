@@ -65,7 +65,7 @@ onUnmounted(() => {
 
 .back-to-top:hover {
   background-color: rgba(46, 255, 122, 0.5);
-  transform: translateY(-2px);
+  transform: scale(1.05);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
 }
 

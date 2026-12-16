@@ -457,7 +457,7 @@ section {
 .btn:hover {
   border-color: #52C41A;
   color: #52C41A;
-  transform: translateY(-2px);
+  transform: scale(1.05);
 }
 .btn-primary,
 .btn-secondary {
@@ -468,7 +468,7 @@ section {
 .btn-secondary:hover {
   border-color: #52C41A;
   color: #52C41A;
-  transform: translateY(-2px);
+  transform: scale(1.05);
 }
 /* 每日一言 */
 .daily-quote {
@@ -650,7 +650,7 @@ section {
   background: var(--text-muted);
 }
 .dot:active {
-  transform: scale(0.95);
+  transform: scale(1.1);
 }
 .nav-button {
   position: absolute;
@@ -676,7 +676,7 @@ section {
   transform: translateY(-50%) scale(1.05);
 }
 .nav-button:active {
-  transform: translateY(-50%) scale(0.95);
+  transform: translateY(-50%) scale(1.02);
 }
 .nav-button.prev {
   left: -24px;
@@ -725,7 +725,7 @@ section {
     padding: 64px 0;
   }
   .hero {
-    padding: calc(48vh - 120px) 0 48px 0;
+    padding: calc(48vh - 60px) 0 48px 0;
     min-height: auto;
   }
   .hero-content {
@@ -746,17 +746,18 @@ section {
     align-self: center;
   }
   .hero-buttons {
-    flex-direction: column;
+    flex-direction: row;
+    justify-content: center;
     align-items: center;
     flex-wrap: nowrap;
     gap: 10px;
   }
   .hero-buttons .btn {
-    width: 180px;
+    width: 90px;
     max-width: 100%;
     border-radius: 999px;
-    padding: 10px 16px;
-    font-size: 0.85rem;
+    padding: 8px 10px;
+    font-size: 0.8rem;
     white-space: nowrap;
     text-align: center;
   }
@@ -836,7 +837,7 @@ section {
     padding: 0 16px;
   }
   .hero {
-    padding: calc(48vh - 120px) 0 48px 0;
+    padding: calc(48vh - 60px) 0 48px 0;
   }
   .hero-content {
     padding: 0 16px;
@@ -851,12 +852,18 @@ section {
   }
   .hero-buttons {
     width: 100%;
+    flex-direction: row;
+    justify-content: center;
     gap: 8px;
   }
   .btn {
-    width: 100%;
     padding: 11px 20px;
     font-size: 0.9rem;
+  }
+  .hero-buttons .btn {
+    width: 90px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
   }
   .carousel-section {
     padding: 42px 0;

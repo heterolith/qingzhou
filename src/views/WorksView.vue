@@ -403,7 +403,7 @@ section {
 .category-item:hover {
   border-color: var(--accent);
   color: var(--accent);
-  transform: translateY(-2px);
+  transform: scale(1.05);
 }
 
 .category-item.selected {
@@ -455,12 +455,12 @@ section {
 .work-card.selected {
   border-color: var(--accent);
   box-shadow: 0 8px 30px rgba(94, 129, 244, 0.2);
-  transform: translateY(-8px);
+  transform: scale(1.03);
 }
 
 .work-card:not(.selected):hover {
   border-color: var(--accent);
-  transform: translateY(-5px);
+  transform: scale(1.03);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.1);
 }
 
@@ -598,7 +598,7 @@ section {
 .no-results-btn:hover {
   background: var(--accent);
   color: #fff;
-  transform: translateY(-2px);
+  transform: scale(1.05);
   box-shadow: 0 8px 20px rgba(94, 129, 244, 0.3);
 }
 

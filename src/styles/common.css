@@ -238,7 +238,7 @@ body {
   margin: 2rem auto;
   display: block;
   object-fit: cover;
-  border: 3px solid var(--accent);
+  border: 3px solid #7f96d0;
 }
 
 .sidebar .nav-links {

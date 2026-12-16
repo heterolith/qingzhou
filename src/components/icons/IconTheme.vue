@@ -58,10 +58,10 @@ const title = computed(() => {
 }
 
 .theme-toggle:hover .theme-icon {
-  transform: rotate(15deg);
+  transform: scale(1.1);
 }
 
 .theme-toggle:active .theme-icon {
-  transform: scale(0.9);
+  transform: scale(1.12);
 }
 </style>

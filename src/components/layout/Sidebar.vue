@@ -279,17 +279,29 @@ onMounted(() => {
 }
 
 .sidebar-avatar {
-  width: 120px;
-  height: 120px;
+  width: 140px;
+  height: 140px;
   border-radius: 50%;
-  border: 4px solid var(--accent);
-  box-shadow: 0 0 22px rgba(94, 129, 244, 0.35);
+  border: 4px solid #7f96d0;
+  box-shadow: 0 0 22px rgba(127, 150, 208, 0.22);
   object-fit: cover;
   transition: transform 0.3s ease;
 }
 
 .sidebar-avatar:hover {
   transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .sidebar-avatar { width: 126px; height: 126px; }
+}
+
+@media (max-width: 480px) {
+  .sidebar-avatar { width: 101px; height: 101px; }
+}
+
+@media (max-width: 360px) {
+  .sidebar-avatar { width: 79px; height: 79px; }
 }
 
 .sidebar-name {

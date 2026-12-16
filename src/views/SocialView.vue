@@ -154,13 +154,13 @@ onUnmounted(() => {
 }
 
 .profile-avatar {
-  width: 96px;
-  height: 96px;
+  width: 140px;
+  height: 140px;
   margin: 0 auto 14px;
   border-radius: 50%;
   overflow: hidden;
-  border: 4px solid var(--accent);
-  box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.15), 0 8px 24px var(--shadow-md);
+  border: 4px solid #7f96d0;
+  box-shadow: 0 0 0 6px rgba(127, 150, 208, 0.22), 0 8px 24px var(--shadow-md);
   background: var(--bg-secondary);
 }
 
@@ -432,8 +432,17 @@ onUnmounted(() => {
   transform: translateX(-50%) translateY(0);
 }
 
+@media (max-width: 768px) {
+  .profile-avatar { width: 126px; height: 126px; }
+}
+
 @media (max-width: 480px) {
+  .profile-avatar { width: 101px; height: 101px; }
   .qr-wrap { width: 200px; height: 200px; }
   .group-name { font-size: 1.4rem; }
+}
+
+@media (max-width: 360px) {
+  .profile-avatar { width: 79px; height: 79px; }
 }
 </style>
