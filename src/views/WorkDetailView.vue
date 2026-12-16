@@ -54,10 +54,6 @@
       <div class="px-4 sm:px-8 pt-6 pb-10">
         <div class="article-content" v-html="work.content"></div>
         
-        <!-- 底部 -->
-        <footer class="pt-6 border-t border-gray-200 text-sm text-gray-500 text-center mt-8">
-          <p>© 2026 {{ work.author || '晴宙' }} · 保留全部著作权利</p>
-        </footer>
       </div>
     </div>
     

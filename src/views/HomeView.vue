@@ -9,8 +9,8 @@
             <span style="color: #46FF99;">皆为印记</span>
           </div>
           <div class="hero-buttons">
-            <a href="javascript:void(0)" class="btn btn-primary" @click="scrollTo('carousel')">查看作品</a>
-            <router-link to="/social" class="btn btn-secondary">联系我</router-link>
+            <a href="javascript:void(0)" class="btn btn-primary" @click="scrollTo('carousel')">作品</a>
+            <router-link to="/social" class="btn btn-secondary">联系</router-link>
           </div>
         </div>
         <div class="hero-avatar">
@@ -126,9 +126,9 @@ let originalCardsRef = null
 // 获取卡片宽度
 const getCardWidth = () => {
   if (originalCardsRef && originalCardsRef[0]) {
-    return originalCardsRef[0].offsetWidth + (window.innerWidth > 768 ? 30 : 16)
+    return originalCardsRef[0].offsetWidth + (window.innerWidth > 768 ? 30 : 13)
   }
-  return 930 + (window.innerWidth > 768 ? 30 : 16)
+  return 930 + (window.innerWidth > 768 ? 30 : 13)
 }
 // 移动到指定位置
 const moveTo = (offset) => {
@@ -379,6 +379,7 @@ section {
 }
 /* Hero 区域 */
 .hero {
+  zoom: 0.8;
   min-height: 100vh;
   display: flex;
   align-items: center;
@@ -432,8 +433,8 @@ section {
   background-color: var(--light-gray);
   background-size: cover;
   background-position: center;
-  border: 6px solid #5e81f4;
-  box-shadow: 0 0 30px rgba(94, 129, 244, 0.3);
+  border: 6px solid #7f96d0;
+  box-shadow: 0 0 30px rgba(127, 150, 208, 0.22);
 }
 .hero-buttons {
   display: flex;
@@ -471,6 +472,7 @@ section {
 }
 /* 每日一言 */
 .daily-quote {
+  zoom: 0.8;
   min-height: 60vh;
   display: flex;
   align-items: center;
@@ -720,17 +722,46 @@ section {
     padding: 0 20px;
   }
   section {
-    padding: 60px 0;
+    padding: 64px 0;
   }
   .hero {
-    padding: 120px 0 30px 0;
+    padding: calc(48vh - 120px) 0 48px 0;
     min-height: auto;
   }
   .hero-content {
     padding: 0 20px;
+    gap: 64px;
+  }
+  .hero-text-wrap {
+    zoom: 0.9;
+  }
+  .hero-title p {
+    font-size: clamp(2rem, 6.4vw, 3.84rem);
+  }
+  .hero-title span {
+    font-size: clamp(1.44rem, 4.8vw, 2.56rem);
+  }
+  .hero-avatar {
+    zoom: 0.9;
+    align-self: center;
+  }
+  .hero-buttons {
+    flex-direction: column;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+  }
+  .hero-buttons .btn {
+    width: 180px;
+    max-width: 100%;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    text-align: center;
   }
   .carousel-section {
-    padding: 40px 0;
+    padding: 51px 0;
     min-height: auto;
   }
   .carousel {
@@ -740,7 +771,7 @@ section {
     padding: 0 20px;
   }
   .cards-track {
-    gap: 16px;
+    gap: 13px;
   }
   .card-content {
     flex-direction: column;
@@ -793,7 +824,7 @@ section {
   }
   .daily-quote {
     min-height: auto;
-    padding: 40px 16px;
+    padding: 51px 16px;
   }
   .daily-quote-content {
     padding: 30px 20px;
@@ -805,7 +836,7 @@ section {
     padding: 0 16px;
   }
   .hero {
-    padding: 110px 0 20px 0;
+    padding: calc(48vh - 120px) 0 48px 0;
   }
   .hero-content {
     padding: 0 16px;
@@ -820,7 +851,7 @@ section {
   }
   .hero-buttons {
     width: 100%;
-    gap: 10px;
+    gap: 8px;
   }
   .btn {
     width: 100%;
@@ -828,7 +859,7 @@ section {
     font-size: 0.9rem;
   }
   .carousel-section {
-    padding: 30px 0;
+    padding: 42px 0;
   }
   .carousel-container {
     padding: 0 16px;
@@ -851,7 +882,7 @@ section {
     font-size: 1.8rem;
   }
   .daily-quote {
-    padding: 30px 12px;
+    padding: 42px 12px;
   }
   .daily-quote-content {
     padding: 24px 16px;
@@ -874,10 +905,10 @@ section {
     padding: 0 12px;
   }
   .hero-title p {
-    font-size: clamp(1.8rem, 10vw, 3rem);
+    font-size: clamp(1.44rem, 8vw, 2.4rem);
   }
   .hero-title span {
-    font-size: clamp(1.3rem, 7vw, 2.2rem);
+    font-size: clamp(1.04rem, 5.6vw, 1.76rem);
   }
   .hero-avatar {
     flex: 0 0 110px;

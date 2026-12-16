@@ -52,9 +52,6 @@
       </ul>
     </div>
 
-    <div class="sidebar-footer">
-      <p>&copy; {{ new Date().getFullYear() }} {{ siteInfo.name }}</p>
-    </div>
   </nav>
 </template>
 

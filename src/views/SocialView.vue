@@ -84,8 +84,8 @@ const siteInfo = {
   name: SITE.name,
   avatar: `${storageUrl}/avatar/avatar.jpg`
 }
-// Storage 基础地址已含 /images，这里沿用项目小写路径约定
-const qrUrl = `${storageUrl}/social/qq-group.jpg`
+// Storage 基础地址已含 /images，这里指向联系页实际使用的 QQ 群二维码
+const qrUrl = `${storageUrl}/avatar/contact/qqgroup/qqgroup.jpg`
 
 const qrFailed = ref(false)
 const copied = ref(false)
@@ -225,7 +225,7 @@ onUnmounted(() => {
   width: 240px;
   height: 240px;
   margin: 0 auto 24px;
-  border-radius: 16px;
+  border-radius: 40px;
   overflow: hidden;
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);

@@ -28,9 +28,6 @@
       <router-view />
     </main>
     
-    <!-- 页脚 -->
-    <Footer />
-    
     <!-- 回到顶部按钮 -->
     <BackTop />
     
@@ -46,7 +43,6 @@
 import { ref, onMounted, onUnmounted } from 'vue'
 import TheHeader from './components/layout/TheHeader.vue'
 import Sidebar from './components/layout/Sidebar.vue'
-import Footer from './components/layout/Footer.vue'
 import BackTop from './components/common/BackTop.vue'
 import Modal from './components/common/Modal.vue'
 import AppLoading from './components/common/AppLoading.vue'
