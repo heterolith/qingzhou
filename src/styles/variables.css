@@ -24,6 +24,10 @@
   
   /* 边框颜色 */
   --border-color: #e0e0e0;
+
+  /* 悬浮胶囊导航 */
+  --header-bg: rgba(255, 255, 255, 0.82);
+  --header-border: rgba(0, 0, 0, 0.06);
   
   /* 其他颜色 */
   --light-gray: #e0e0e0;
@@ -92,6 +96,10 @@
   
   /* 边框颜色 */
   --border-color: #333333;
+
+  /* 悬浮胶囊导航 */
+  --header-bg: rgba(30, 30, 30, 0.82);
+  --header-border: rgba(255, 255, 255, 0.08);
   
   /* 其他颜色 */
   --light-gray: #333333;

@@ -152,7 +152,7 @@ const { friends } = useFriendsData()
 
 const SITE = {
   name: '晴宙',
-  desc: '慢慢来，持续做，让技术落地',
+  desc: '保持热爱，持续创造',
   url: 'https://qingzhou.dpdns.org/',
   avatar: `${storageUrl}/avatar/avatar.jpg`
 }

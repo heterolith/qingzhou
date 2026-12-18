@@ -27,6 +27,12 @@ const routes = [
     meta: { title: '关于 - 晴宙博客' }
   },
   {
+    path: '/timeline',
+    name: 'timeline',
+    component: () => import('../views/TimelineView.vue'),
+    meta: { title: '轨迹 - 晴宙博客' }
+  },
+  {
     path: '/resources',
     name: 'resources',
     component: () => import('../views/ResourcesView.vue'),

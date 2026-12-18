@@ -380,7 +380,7 @@ section {
 /* Hero 区域 */
 .hero {
   zoom: 0.8;
-  min-height: 100vh;
+  min-height: 125vh;
   display: flex;
   align-items: center;
   position: relative;
@@ -518,7 +518,7 @@ section {
 }
 /* 卡片轮播 */
 .carousel-section {
-  min-height: 70vh;
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -760,10 +760,11 @@ section {
     font-size: 0.8rem;
     white-space: nowrap;
     text-align: center;
+    zoom: 1.5;
   }
   .carousel-section {
     padding: 51px 0;
-    min-height: auto;
+    min-height: 100vh;
   }
   .carousel {
     max-width: 100%;
@@ -864,6 +865,7 @@ section {
     width: 90px;
     padding: 8px 10px;
     font-size: 0.8rem;
+    zoom: 1.5;
   }
   .carousel-section {
     padding: 42px 0;
@@ -945,6 +947,19 @@ section {
   }
   .section-title h2 {
     font-size: 1.5rem;
+  }
+}
+/* 小屏以外的断点：作品 / 联系按钮与小屏保持同等样式 */
+@media (min-width: 769px) {
+  .hero-buttons .btn {
+    width: 90px;
+    max-width: 100%;
+    border-radius: 999px;
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    text-align: center;
+    zoom: 1.5;
   }
 }
 /* 大屏 */

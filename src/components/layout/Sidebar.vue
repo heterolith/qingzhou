@@ -42,12 +42,45 @@
               <IconHome v-if="item.icon === 'home'" />
               <IconArticle v-else-if="item.icon === 'article'" />
               <IconResource v-else-if="item.icon === 'resource'" />
-              <IconAbout v-else-if="item.icon === 'about'" />
-              <IconContact v-else-if="item.icon === 'contact'" />
               <IconLink v-else-if="item.icon === 'link'" />
             </span>
             <span class="label">{{ item.name }}</span>
           </a>
+        </li>
+
+        <!-- 更多：展开 关于 / 轨迹 / 联系 -->
+        <li class="sidebar-item more-group" :class="{ expanded: moreOpen }">
+          <a
+            href="javascript:void(0)"
+            class="sidebar-link more-trigger"
+            :class="{ active: isMoreActive }"
+            @click="toggleMore"
+          >
+            <span class="indicator"></span>
+            <span class="icon-badge"><IconMore /></span>
+            <span class="label">更多</span>
+            <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <Transition name="sub-expand">
+            <ul class="sub-list" v-show="moreOpen">
+            <li class="sub-item" v-for="link in moreLinks" :key="link.name">
+              <a
+                href="javascript:void(0)"
+                class="sub-link"
+                :class="{ active: route.path === link.path }"
+                @click="handleNavClick(link)"
+              >
+                <span class="sub-indicator"></span>
+                <span class="icon-badge">
+                  <IconAbout v-if="link.icon === 'about'" />
+                  <IconTimeline v-else-if="link.icon === 'timeline'" />
+                  <IconContact v-else-if="link.icon === 'contact'" />
+                </span>
+                <span class="label">{{ link.name }}</span>
+              </a>
+            </li>
+            </ul>
+          </Transition>
         </li>
       </ul>
     </div>
@@ -56,7 +89,7 @@
 </template>
 
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, computed, onMounted } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import IconTheme from '../icons/IconTheme.vue'
 import IconHome from '../icons/IconHome.vue'
@@ -65,6 +98,8 @@ import IconResource from '../icons/IconResource.vue'
 import IconAbout from '../icons/IconAbout.vue'
 import IconContact from '../icons/IconContact.vue'
 import IconLink from '../icons/IconLink.vue'
+import IconMore from '../icons/IconMore.vue'
+import IconTimeline from '../icons/IconTimeline.vue'
 import { getThemeState, toggleTheme } from '../../utils/theme.js'
 import { storageUrl } from '../../lib/supabase.js'
 
@@ -80,15 +115,24 @@ const siteInfo = {
   avatar: `${storageUrl}/avatar/avatar.jpg`
 }
 
-// 导航菜单数据（沿用项目原顺序）
+// 一级导航（4 项）
 const navItems = [
   { name: '首页', path: '/', icon: 'home' },
   { name: '文章', path: '/works', icon: 'article' },
   { name: '资源', path: '/resources', icon: 'resource' },
-  { name: '关于', path: '/about', icon: 'about' },
-  { name: '联系', path: '/social', icon: 'contact' },
   { name: '友链', path: '/friends', icon: 'link' }
 ]
+
+// 更多分组（二级）
+const moreLinks = [
+  { name: '关于', path: '/about', icon: 'about' },
+  { name: '轨迹', path: '/timeline', icon: 'timeline' },
+  { name: '联系', path: '/social', icon: 'contact' }
+]
+const morePaths = moreLinks.map(l => l.path)
+const moreOpen = ref(false)
+const isMoreActive = computed(() => morePaths.includes(route.path))
+const toggleMore = () => { moreOpen.value = !moreOpen.value }
 
 // 判断链接是否激活
 const isActiveLink = (item) => {
@@ -311,7 +355,7 @@ onMounted(() => {
   color: var(--primary);
 }
 
-/* 菜单区：均分满高 */
+/* 菜单区：固定项高，展开时列表向下增长并可滚动，不压缩其他项 */
 .sidebar-content {
   flex: 1;
   min-height: 0;
@@ -326,14 +370,56 @@ onMounted(() => {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  height: 100%;
+  /* 不再固定 height:100%，让内容自然增高 */
 }
 
 .sidebar-item {
   position: relative;
-  flex: 1 1 0;
-  min-height: 44px;
+  flex: 0 0 52px;
+  min-height: 52px;
   display: flex;
+}
+
+/* 更多分组：随子列表展开而变高，其余项保持原高度 */
+.sidebar-item.more-group {
+  flex: 0 0 auto;
+  flex-direction: column;
+  min-height: 52px;
+}
+.more-group > .more-trigger {
+  height: auto;
+  min-height: 52px;
+  flex: 0 0 auto;
+}
+
+/* 更多按钮右侧箭头：绝对定位，不破坏文字居中；展开时旋转 180° */
+.more-group > .more-trigger .chev {
+  position: absolute;
+  right: 18px;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  opacity: 0.65;
+  transform: translateY(-50%);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+.more-group.expanded > .more-trigger .chev {
+  transform: translateY(-50%) rotate(180deg);
+  opacity: 1;
+}
+
+/* 二级子列表动画：展开淡入，收起即时（快速连点不残留半透明中间态） */
+.sub-expand-enter-active {
+  transition: opacity 0.18s ease, transform 0.18s cubic-bezier(0.25, 0.9, 0.3, 1);
+  transform-origin: top center;
+}
+.sub-expand-enter-from {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+}
+.sub-expand-enter-to {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .sidebar-item:not(:last-child)::after {
@@ -417,6 +503,67 @@ onMounted(() => {
 
 .label {
   line-height: 1;
+}
+
+/* 更多：二级子列表 */
+.sub-list {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 8px 0 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid var(--border-color);
+}
+.sub-item {
+  position: relative;
+  display: flex;
+}
+.sub-link {
+  position: relative;
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 0 18px 0 83px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color .25s ease, color .25s ease;
+}
+.sub-indicator {
+  position: absolute;
+  left: 63px;
+  top: 50%;
+  transform: translateY(-50%) scaleY(0);
+  width: 3px;
+  height: 40%;
+  border-radius: 4px;
+  background: var(--accent);
+  transform-origin: top;
+  transition: transform .28s ease;
+}
+.sub-link:hover,
+.sub-link.active {
+  background-color: var(--bg-secondary);
+  color: var(--accent);
+}
+.sub-link.active { font-weight: 600; }
+.sub-link:hover .sub-indicator,
+.sub-link.active .sub-indicator {
+  transform: translateY(-50%) scaleY(1);
+}
+.sub-link:hover .icon-badge,
+.sub-link.active .icon-badge {
+  color: var(--accent);
+}
+.sub-link .icon-badge :deep(svg) {
+  width: 15px;
+  height: 15px;
 }
 
 .sidebar-footer {
